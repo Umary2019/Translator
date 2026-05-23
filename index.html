@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Powered Multi-Language Translator</title>
+    <meta
+      name="description"
+      content="Translate text across multiple languages using a modern AI-powered translator interface."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%23174ea6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' fill='white'%3ET%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <h1>AI-Powered Multi-Language Translator</h1>
+      <p>Translate ideas across languages with speed, clarity, and confidence.</p>
+    </header>
+
+    <main class="page-main">
+      <section class="translator-card" aria-label="Translator interface">
+        <div class="card-top">
+          <h2>Translate Text</h2>
+          <span id="statusBadge" class="status-badge" aria-live="polite">Ready</span>
+        </div>
+
+        <form id="translatorForm" novalidate>
+          <div class="text-grid">
+            <div class="field-group">
+              <label for="sourceText">Text to Translate</label>
+              <textarea
+                id="sourceText"
+                name="sourceText"
+                rows="7"
+                maxlength="2000"
+                placeholder="Type or paste your text here..."
+                aria-describedby="characterCounter"
+                required
+              ></textarea>
+              <div class="field-meta">
+                <span id="characterCounter">0 / 2000 characters</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="translatedText">Translated Text</label>
+              <textarea
+                id="translatedText"
+                name="translatedText"
+                rows="7"
+                placeholder="Your translated text will appear here..."
+                readonly
+              ></textarea>
+              <div class="field-meta">
+                <span id="translationLength">0 characters</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row" aria-label="Language controls">
+            <div class="select-wrap">
+              <label for="sourceLanguage">From</label>
+              <select id="sourceLanguage" name="sourceLanguage" aria-label="Source language">
+                <option value="en">English</option>
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+                <option value="de">German</option>
+                <option value="ar">Arabic</option>
+                <option value="zh-Hans">Chinese (Simplified)</option>
+                <option value="ja">Japanese</option>
+                <option value="ru">Russian</option>
+              </select>
+            </div>
+
+            <button
+              id="swapButton"
+              type="button"
+              class="icon-button"
+              aria-label="Swap source and target languages"
+              title="Swap languages"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M8 7h11l-3-3m3 3-3 3M16 17H5l3 3m-3-3 3-3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Swap</span>
+            </button>
+
+            <div class="select-wrap">
+              <label for="targetLanguage">To</label>
+              <select id="targetLanguage" name="targetLanguage" aria-label="Target language">
+                <option value="fr">French</option>
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="de">German</option>
+                <option value="ar">Arabic</option>
+                <option value="zh-Hans">Chinese (Simplified)</option>
+                <option value="ja">Japanese</option>
+                <option value="ru">Russian</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="translateButton" type="submit" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 4h8m-4 0v2m0 0c0 5-2.5 8-6 10m6-10c1.4 4.2 3.9 7.6 7 10m-3-4h7m-3.5-3.5v7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Translate</span>
+            </button>
+
+            <button id="copyButton" type="button" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Copy</span>
+            </button>
+
+            <button id="clearButton" type="button" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div id="loader" class="loader" aria-hidden="true">
+            <span class="spinner"></span>
+            <span>Translating your text...</span>
+          </div>
+
+          <p id="message" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>AI-Powered Multi-Language Translator</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
